@@ -1,0 +1,4 @@
+Contact: mailto:security@christopherpfister.de
+Expires: 2027-05-05T23:59:59Z
+Preferred-Languages: en, de
+Canonical: https://christopherpfister.de/.well-known/security.txt
