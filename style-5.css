@@ -1,7 +1,7 @@
 body {
     margin:0;
     background-color:#171717;
-    font-family:karma,sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color:#f2f2f2;
 }
 
@@ -46,13 +46,24 @@ body {
 
 #contact a {
     text-decoration:none;
-    font-size:20px;
     color:grey;
     margin: 5px;
+    display: inline-block;
+    line-height: 0;
 }
-    
-#contact i:hover {
+
+#contact a svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    vertical-align: middle;
+}
+
+#contact a:hover {
     color:#d3d3d3;
+}
+
+#contact a:hover svg {
     animation: bounce 1s infinite;
 }
     

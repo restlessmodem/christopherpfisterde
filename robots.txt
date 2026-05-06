@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
-Disallow: /en.html
-Disallow: /de.html
+
+Sitemap: https://christopherpfister.de/sitemaps/sitemap_christopherpfisterde.xml
