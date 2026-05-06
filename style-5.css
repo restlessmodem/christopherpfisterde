@@ -103,6 +103,20 @@ body {
     margin-right:20px;
     width:250px;
 }
+
+#profile picture {
+    display: block;
+    width: 100%;
+}
+
+#profile img {
+    width: 100%;
+}
+
+.stub-page {
+    text-align: center;
+    padding: 20px;
+}
     
 #profile h2 {
     margin-bottom:5px;
