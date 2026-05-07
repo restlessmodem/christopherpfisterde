@@ -1,189 +1,447 @@
+/* ============================================================
+   Fonts — self-hosted variable woff2 (Newsreader + Inter, OFL).
+   Two unicode-range subsets per family: latin and latin-extended.
+   ============================================================ */
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("/fonts/newsreader-latin.woff2") format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+        U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("/fonts/newsreader-latin-ext.woff2") format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin.woff2") format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+        U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ============================================================
+   Tokens
+   ============================================================ */
+
+:root {
+    --bg: #0a0a0a;
+    --fg: #f5f5f5;
+    --fg-strong: #ffffff;
+    --fg-muted: #9ca3af;
+    --fg-subtle: #6b7280;
+    --border: #2a2a2a;
+    --accent: #f97316;
+    --accent-soft: rgba(249, 115, 22, 0.12);
+
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --pad-x: clamp(24px, 6vw, 80px);
+    --pad-y: clamp(40px, 6vw, 60px);
+    --section-gap: clamp(48px, 8vw, 80px);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
 body {
-    margin:0;
-    background-color:#171717;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color:#f2f2f2;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--fg);
+    max-width: min(90%, 1200px);
+    margin-inline: auto;
+    padding: clamp(16px, 2.5vw, 28px) var(--pad-x) var(--pad-y);
 }
 
-@keyframes popout {
-    0% { 
-        box-shadow:2px 6px 10px 2px rgba(0,0,0,0.8); 
-        padding: 0px;
-    }
-    100% {
-        box-shadow:6px 18px 30px 6px rgba(0,0,0,0.8);
-        padding: 2px;
-    }
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-@keyframes bounce {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-5px);
-    }
-}
-    
-#topbar {
-    background-color:#0B0B0B;
-    min-height: 50px;
-}
-    
-#topbar span {
-    float:left;
-    text-align:center;
-    padding:10px 15px;
-    text-decoration:none;
-    font-size:20px;
-}
-
-#contact {
-    text-align:right;
-    padding-top: 10px;
-    padding-right: 10px;
-}
-
-#contact a {
-    text-decoration:none;
-    color:grey;
-    margin: 5px;
-    display: inline-block;
-    line-height: 0;
-}
-
-#contact a svg {
-    width: 22px;
-    height: 22px;
-    fill: currentColor;
-    vertical-align: middle;
-}
-
-#contact a:hover {
-    color:#d3d3d3;
-}
-
-#contact a:hover svg {
-    animation: bounce 1s infinite;
-}
-    
-#wrapper {
-    width:97%;
-    display:-moz-box;
-    -moz-box-pack:center;
-    -moz-box-align:center;
-    display:-webkit-box;
-    -webkit-box-pack:center;
-    -webkit-box-align:center;
-    display:box;
-    box-pack:center;
-    box-align:center;
-    margin: 10px;
-    margin-top:25px;
-}
-    
-#main {
-    text-align:center;
-    max-width:1050px;
-    border:1px solid #000;
-    overflow:hidden;
-    box-shadow:2px 6px 10px 2px rgba(0,0,0,0.8);
-}
-
-
-#main:hover {
-    animation: popout 0.3s ease;
-    animation-fill-mode: forwards;
-}
-    
-#profile {
-    text-align:center;
-    padding-top:5px;
-    float:left;
-    margin-right:20px;
-    width:250px;
-}
-
-#profile picture {
+img,
+svg,
+picture {
     display: block;
-    width: 100%;
+    max-width: 100%;
 }
 
-#profile img {
-    width: 100%;
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
+
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ============================================================
+   Reusable: Eyebrow label
+   ============================================================ */
+
+.eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+}
+
+/* ============================================================
+   Masthead
+   ============================================================ */
+
+.masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+    font-weight: 600;
+}
+
+.masthead-domain {
+    color: var(--fg-muted);
+}
+
+.masthead-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+
+.hero {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 60px;
+    margin-bottom: var(--section-gap);
+    align-items: start;
+}
+
+.portrait {
+    width: 320px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3a322a, #1a1612);
+}
+
+.portrait picture,
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.hero-text {
+    align-self: center;
+}
+
+.hero-text h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(40px, 5.5vw, 68px);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--fg-strong);
+    margin: 0;
+}
+
+.lead {
+    margin-top: 32px;
+    max-width: 56ch;
+}
+
+.lead p {
+    font-family: var(--serif);
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.5;
+    color: var(--fg);
+    font-weight: 400;
+    margin: 0;
+}
+
+.lead p + p {
+    margin-top: 16px;
+}
+
+/* ============================================================
+   Two-column body (Career + Services)
+   ============================================================ */
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: clamp(24px, 3vw, 36px);
+    align-items: start;
+}
+
+.col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.services {
+    margin-bottom: 0;
+}
+
+.timeline li {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    align-items: center;
+}
+
+.timeline li:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.t-body {
+    display: block;
+}
+
+.t-role {
+    display: block;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--fg-strong);
+    line-height: 1.2;
+}
+
+.t-org {
+    display: block;
+    font-size: 14px;
+    color: var(--fg-subtle);
+    margin-top: 4px;
+}
+
+.org-logo {
+    display: block;
+    max-width: 100%;
+    max-height: 48px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.org-logo-hmg {
+    /* HMG mark is black on transparent — invert for dark theme */
+    filter: brightness(0) invert(1) opacity(0.92);
+}
+
+/* ============================================================
+   Self-hosted services grid
+   ============================================================ */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+}
+
+.service-tile {
+    background: var(--bg);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-tile img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.service-name {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--fg-strong);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    margin-top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+}
+
+.contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fg);
+    font-size: 14px;
+    transition: color 150ms ease;
+}
+
+.contact a:hover {
+    color: var(--accent);
+}
+
+.contact svg {
+    width: 18px;
+    height: 18px;
+}
+
+.copyright {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+}
+
+/* ============================================================
+   Stub page (served at /stub.html)
+   ============================================================ */
 
 .stub-page {
     text-align: center;
-    padding: 20px;
-}
-    
-#profile h2 {
-    margin-bottom:5px;
-}
-    
-#profile .title {
-    color:grey;
-    font-size:17px;
-    margin:5px;
-}
-    
-#text {
-    overflow:hidden;
-    margin:10px;
-    min-height:170px;
+    padding: 40px 20px;
+    max-width: none;
 }
 
-#footer {
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    text-align: center;
+.stub-page h1 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
 }
 
-#privacypolicy {
-    font-size: 12px;
-    margin: 10px;
-}
+/* ============================================================
+   Responsive
+   ============================================================ */
 
-#privacypolicy a {
-    color: white
-}
-    
-@media screen and (max-width: 800px) {
-    #topbar span {
-        font-size:18px;
-    }
-    
-    #contact a {
-        text-decoration:none;
-        font-size:18px;
-    }
-    
-    #profile {
-        float:none;
-        min-width:95%;
-        border:0;
-        margin:10px;
-    }
-    
-    #privacypolicy {
-        margin: 0;
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
     }
 
-    #wrapper {
-        display: block;
-        margin-top: 15px;
+    .portrait {
+        width: 240px;
     }
 
-    #footer {
-        position: unset;
+    .two-col {
+        grid-template-columns: 1fr;
+        gap: 40px;
     }
 }
 
-@media screen and (max-width: 400px) {
-    #contact a:last-child {
+@media (max-width: 480px) {
+    .masthead-meta {
+        gap: 16px;
+    }
+    .timeline li {
+        grid-template-columns: 88px 1fr;
+        gap: 14px;
+    }
+    .org-logo {
+        max-height: 36px;
+    }
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact {
+        gap: 18px;
+    }
+    .contact a span {
         display: none;
+    }
+    .contact a[aria-label="Email"] span {
+        display: inline;
     }
 }

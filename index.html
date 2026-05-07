@@ -1,80 +1,330 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
-        <title>Christopher Pfister - christopherpfister.de</title>
-        <meta name="author" content="Christopher Pfister, 2026">
-        <meta name="description" content="Website by the Software Engineer Christopher Pfister from Düsseldorf. This domain is used for personal projects and systems.">
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Christopher Pfister - Cloud Engineer</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="Christopher Pfister, 2026" />
+        <meta
+            name="description"
+            content="Cloud Engineer at Handelsblatt Media Group in Düsseldorf. Working on Azure, Terraform, and self-hosting."
+        />
+        <meta name="theme-color" content="#0a0a0a" />
 
-        <link rel="canonical" href="https://christopherpfister.de/">
-        <link rel="icon" type="image/png" href="/favicon.png">
+        <link rel="canonical" href="https://christopherpfister.de/" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
 
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="Christopher Pfister">
-        <meta property="og:description" content="Personal site of Christopher Pfister, software engineer from Düsseldorf.">
-        <meta property="og:url" content="https://christopherpfister.de/">
-        <meta property="og:image" content="https://christopherpfister.de/me.jpg">
-        <meta name="twitter:card" content="summary">
-        <meta name="twitter:title" content="Christopher Pfister">
-        <meta name="twitter:description" content="Personal site of Christopher Pfister, software engineer from Düsseldorf.">
-        <meta name="twitter:image" content="https://christopherpfister.de/me.jpg">
+        <meta property="og:type" content="profile" />
+        <meta
+            property="og:title"
+            content="Christopher Pfister - Cloud Engineer"
+        />
+        <meta
+            property="og:description"
+            content="Cloud Engineer at Handelsblatt Media Group in Düsseldorf. Working on Azure, Terraform, and self-hosting."
+        />
+        <meta property="og:url" content="https://christopherpfister.de/" />
+        <meta
+            property="og:image"
+            content="https://christopherpfister.de/me.jpg"
+        />
+        <meta name="twitter:card" content="summary" />
+        <meta
+            name="twitter:title"
+            content="Christopher Pfister - Software Engineer"
+        />
+        <meta
+            name="twitter:description"
+            content="Cloud Engineer at Handelsblatt Media Group in Düsseldorf. Working on Azure, Terraform, and self-hosting."
+        />
+        <meta
+            name="twitter:image"
+            content="https://christopherpfister.de/me.jpg"
+        />
 
-        <link rel="stylesheet" href="style-5.css">
+        <link
+            rel="preload"
+            href="/fonts/newsreader-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/fonts/inter-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link rel="stylesheet" href="/style-5.css" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Christopher Pfister",
+                "url": "https://christopherpfister.de/",
+                "image": "https://christopherpfister.de/me.jpg",
+                "jobTitle": "Cloud Engineer",
+                "worksFor": {
+                    "@type": "Organization",
+                    "name": "Handelsblatt Media Group"
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Düsseldorf",
+                    "addressCountry": "DE"
+                },
+                "sameAs": [
+                    "https://github.com/restlessmodem/",
+                    "https://de.linkedin.com/in/restlessmodem",
+                    "https://www.xing.com/profile/Christopher_Pfister2",
+                    "https://www.strava.com/athletes/restlessmodem"
+                ],
+                "knowsAbout": [
+                    "Cloud Engineering",
+                    "Microsoft Azure",
+                    "Terraform",
+                    "Self-hosting",
+                    "Linux",
+                    "Proxmox"
+                ]
+            }
+        </script>
     </head>
     <body>
-        <header id="topbar">
-            <span>Christopher Pfister</span>
-            <nav id="contact" aria-label="Contact links">
-                <a href="mailto:mail@christopherpfister.de" aria-label="Email">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"/><path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"/></svg>
-                </a>
-                <a href="https://github.com/restlessmodem/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </a>
-                <a href="https://xing.to/restlessmodem" target="_blank" rel="noopener noreferrer" aria-label="Xing profile">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.188 0c-.517 0-.741.325-.927.66 0 0-7.455 13.224-7.702 13.657.015.024 4.919 9.023 4.919 9.023.17.308.436.66.967.66h3.454c.211 0 .375-.078.463-.22.089-.151.089-.346-.009-.539l-4.879-8.916c-.004-.006-.004-.016 0-.022L22.139.756c.095-.193.097-.387.006-.535C22.056.078 21.894 0 21.686 0h-3.498zM3.648 4.74c-.211 0-.385.074-.473.216-.09.149-.078.339.02.531l2.34 4.05c.004.01.004.016 0 .021L1.86 16.051c-.099.188-.093.381 0 .529.085.142.239.234.45.234h3.461c.518 0 .766-.348.945-.667l3.734-6.609-2.378-4.155c-.172-.315-.434-.659-.962-.659H3.648v.016z"/></svg>
-                </a>
-            </nav>
+        <header class="masthead">
+            <div class="masthead-domain">christopherpfister.de</div>
+            <div class="masthead-meta">
+                <span>Düsseldorf · DE</span>
+                <span>Updated · May 2026</span>
+            </div>
         </header>
-        <div id="wrapper">
-            <main id="main">
-                <div id="profile">
+
+        <main>
+            <section class="hero">
+                <div class="portrait">
                     <picture>
-                        <source srcset="me.avif" type="image/avif">
-                        <source srcset="me.webp" type="image/webp">
-                        <img src="me.jpg" alt="Christopher Pfister">
+                        <source srcset="/me.avif" type="image/avif" />
+                        <source srcset="/me.webp" type="image/webp" />
+                        <img src="/me.jpg" alt="Christopher Pfister" />
                     </picture>
                 </div>
-                <div id="text">
-                    <h1>christopherpfister.de</h1>
-                    <p>
-                        My name is Christopher Pfister, I am a 26 year old software
-                        developer living in Düsseldorf
-                    </p>
-                    <p>
-                        Welcome to christopherpfister.de! This is the domain I use for
-                        my personal projects like applications in development, e-mail,
-                        self-hosted software like Home Assistant, Immich, Bitwarden,
-                        Standard Notes and Seafile, and learning about new technologies.
-                    </p>
-                    <p>
-                        This domain is mostly pointing towards a self-hosted Intel NUC
-                        powered by Arch Linux, behind an EdgeRouter X. It is running various
-                        services behind an nginx reverse proxy.<br>
-                        This landing page however, is hosted on AWS Amplify.
-                    </p>
+                <div class="hero-text">
+                    <p class="eyebrow">Cloud Engineer</p>
+                    <h1>Christopher<br />Pfister</h1>
+                    <div class="lead">
+                        <p>
+                            Welcome to christopherpfister.de! This is the domain
+                            I use for personal projects, email, and a stack of
+                            self-hosted services running on my server.
+                        </p>
+                        <p>
+                            I'm a cloud engineer at Handelsblatt Media Group,
+                            building infrastructure with Azure and Terraform.
+                        </p>
+                    </div>
                 </div>
-            </main>
-            <footer id="footer">
-                <p>© 2026 Christopher Pfister</p>
-                <p id="privacypolicy">
-                    <strong>Privacy Policy:</strong>
-                    By using this website you agree to the following: The webserver and services running on it may log access to
-                    them by storing technical information like the accessed document, the date and time of access and details on the
-                    browser you are using.
-                </p>
-            </footer>
-        </div>
+            </section>
+
+            <div class="two-col">
+                <div class="col-left">
+                    <section class="career">
+                        <h2 class="eyebrow">Work</h2>
+                        <ul class="timeline">
+                            <li>
+                                <img
+                                    class="org-logo org-logo-hmg"
+                                    src="/logos/hmg.png"
+                                    alt="Handelsblatt Media Group"
+                                />
+                                <span class="t-body">
+                                    <span class="t-role">Cloud Engineer</span>
+                                    <span class="t-org"
+                                        >Handelsblatt Media Group</span
+                                    >
+                                </span>
+                            </li>
+                            <li>
+                                <img
+                                    class="org-logo org-logo-dkms"
+                                    src="/logos/dkms.svg"
+                                    alt="DKMS"
+                                />
+                                <span class="t-body">
+                                    <span class="t-role">Volunteer</span>
+                                    <span class="t-org">DKMS</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+
+                <section class="services">
+                    <h2 class="eyebrow">Self-hosted services</h2>
+                    <div class="service-grid">
+                        <article class="service-tile">
+                            <img
+                                src="/services/home-assistant.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Home Assistant</div>
+                        </article>
+                        <article class="service-tile">
+                            <img
+                                src="/services/immich.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Immich</div>
+                        </article>
+                        <article class="service-tile">
+                            <img
+                                src="/services/bitwarden.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Bitwarden</div>
+                        </article>
+                        <article class="service-tile">
+                            <img
+                                src="/services/standard-notes.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Standard Notes</div>
+                        </article>
+                        <article class="service-tile">
+                            <img
+                                src="/services/seafile.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Seafile</div>
+                        </article>
+                        <article class="service-tile">
+                            <img
+                                src="/services/paperless.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Paperless</div>
+                        </article>
+                        <article class="service-tile">
+                            <img
+                                src="/services/radicale.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Radicale</div>
+                        </article>
+                        <article class="service-tile">
+                            <img
+                                src="/services/ganymede.svg"
+                                alt=""
+                                width="32"
+                                height="32"
+                            />
+                            <div class="service-name">Ganymede</div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <nav class="contact" aria-label="Contact links">
+                <a href="mailto:mail@christopherpfister.de" aria-label="Email">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="5" width="18" height="14" />
+                        <path d="m3 6 9 7 9-7" />
+                    </svg>
+                    <span>mail@christopherpfister.de</span>
+                </a>
+                <a
+                    href="https://github.com/restlessmodem/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.12-1.47-1.12-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.04 1.54 1.04.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.55 9.55 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+                        />
+                    </svg>
+                    <span>github</span>
+                </a>
+                <a
+                    href="https://www.strava.com/athletes/restlessmodem"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Strava profile"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M10 3 4 14h3.5l2.5-4.5L12.5 14H16Zm5 13-2 3.5L11 16h2.5l1.5-2.5 1.5 2.5h2L17 19.5Z"
+                        />
+                    </svg>
+                    <span>strava</span>
+                </a>
+                <a
+                    href="https://de.linkedin.com/in/restlessmodem"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M4 4h4v16H4zm2-3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM10 8h4v2c.6-1.2 2.2-2.4 4.2-2.4 4.5 0 5.3 3 5.3 6.8V20h-4v-5c0-1.4-.4-3.2-2.4-3.2s-3.1 1.4-3.1 3.1V20h-4Z"
+                        />
+                    </svg>
+                    <span>linkedin</span>
+                </a>
+                <a
+                    href="https://www.xing.com/profile/Christopher_Pfister2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Xing profile"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M18.188 0c-.517 0-.741.325-.927.66 0 0-7.455 13.224-7.702 13.657.015.024 4.919 9.023 4.919 9.023.17.308.436.66.967.66h3.454c.211 0 .375-.078.463-.22.089-.151.089-.346-.009-.539l-4.879-8.916c-.004-.006-.004-.016 0-.022L22.139.756c.095-.193.097-.387.006-.535C22.056.078 21.894 0 21.686 0h-3.498zM3.648 4.74c-.211 0-.385.074-.473.216-.09.149-.078.339.02.531l2.34 4.05c.004.01.004.016 0 .021L1.86 16.051c-.099.188-.093.381 0 .529.085.142.239.234.45.234h3.461c.518 0 .766-.348.945-.667l3.734-6.609-2.378-4.155c-.172-.315-.434-.659-.962-.659H3.648v.016z"
+                        />
+                    </svg>
+                    <span>xing</span>
+                </a>
+            </nav>
+            <div class="copyright">© 2026</div>
+        </footer>
     </body>
 </html>
