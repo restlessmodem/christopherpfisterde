@@ -291,16 +291,18 @@ h3 {
 .org-logo {
     display: block;
     max-width: 100%;
-    max-height: 48px;
+    max-height: 56px;
     width: auto;
     height: auto;
     object-fit: contain;
-    object-position: left center;
+    object-position: center;
+    background: #ffffff;
+    padding: 6px 10px;
+    border-radius: 4px;
 }
 
 .org-logo-hmg {
-    /* HMG mark is black on transparent — invert for dark theme */
-    filter: brightness(0) invert(1) opacity(0.92);
+    /* PNG is already in HMG brand orange (#EF7C00) on transparent */
 }
 
 /* ============================================================
@@ -349,7 +351,8 @@ h3 {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    column-gap: 20px;
+    row-gap: 14px;
 }
 
 .contact {
@@ -383,6 +386,26 @@ h3 {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--fg-subtle);
+}
+
+.fingerprint {
+    flex-basis: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+    word-spacing: 0.05em;
+}
+
+.fingerprint-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
 }
 
 /* ============================================================
@@ -430,7 +453,8 @@ h3 {
         gap: 14px;
     }
     .org-logo {
-        max-height: 36px;
+        max-height: 44px;
+        padding: 4px 8px;
     }
     .service-grid {
         grid-template-columns: 1fr;
