@@ -14,7 +14,7 @@ customHeaders:
       - key: Permissions-Policy
         value: "geolocation=(), microphone=(), camera=()"
       - key: Content-Security-Policy
-        value: "default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        value: "default-src 'none'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script';"
       - key: Cross-Origin-Opener-Policy
         value: "same-origin"
       - key: Cross-Origin-Resource-Policy
