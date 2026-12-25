@@ -4,7 +4,6 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <title>{{ section.title }}</title>
-        <meta name="author" content="Christopher Pfister" />
         <meta name="description" content="{{ section.description }}" />
         <meta name="theme-color" content="#0a0a0a" />
         <meta name="twitter:card" content="summary" />
@@ -14,12 +13,12 @@
         <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}" />
 
         <meta property="og:type" content="profile" />
-        <meta property="og:locale" content="en_US" />
         <meta property="og:title" content="{{ section.title }}" />
         <meta property="og:description" content="{{ section.description }}" />
         <meta property="og:url" content="{{ current_url }}" />
         <meta property="og:image" content="{{ get_url(path='me.jpg') }}" />
-        <meta property="og:image:alt" content="Christopher Pfister" />
+
+        <link rel="preload" href="IBMPlexMono-Regular.ttf" as="font" crossorigin />
 
         <script type="application/ld+json">
         {
@@ -33,8 +32,9 @@
             "mainEntity": {
                 "@type": "Person",
                 "@id": "{{ current_url | safe }}#person",
-                "name": "{{ section.extra.author | safe }}",
-                "url": "{{ current_url | safe }}",
+                "name": "Christopher Pfister",
+                "url": "{{ section.description | safe }}",
+                "description": "{{ current_url | safe }}",
                 "image": [
                     "{{ get_url(path='me.jpg') | safe }}",
                     "{{ get_url(path='me.webp') | safe }}"
@@ -43,6 +43,7 @@
                 "worksFor": {
                     "@type": "Organization",
                     "name": "Handelsblatt Media Group"
+                    "url": "https://handelsblattgroup.com"
                 },
                 "address": {
                     "@type": "PostalAddress",
@@ -57,48 +58,37 @@
         </script>
     </head>
     <body>
-        <header>
-            <p class="meta">christopherpfister.de · last change {{ section.extra.updated }}</p>
-        </header>
+        <main class="profile">
+            <picture class="portrait">
+                <source srcset="{{ get_url(path='me.webp') }}" type="image/webp" />
+                <img
+                    src="{{ get_url(path='me.jpg') }}" width="500" height="625"
+                    alt="Christopher Pfister" fetchpriority="high" decoding="async"
+                />
+            </picture>
+            <div class="profile-text">
+                <h1>Christopher Pfister</h1>
+                <p>
+                    Welcome to christopherpfister.de! This is the domain I use for personal
+                    projects, email, and a stack of self-hosted services running on my server
+                    at home, or sometimes in the cloud.
+                </p>
 
-        <main>
-            <div class="profile">
-                <picture class="portrait">
-                    <source srcset="{{ get_url(path='me.webp') }}" type="image/webp" />
-                    <img
-                        src="{{ get_url(path='me.jpg') }}" width="288" height="230"
-                        alt="Christopher Pfister" fetchpriority="high" decoding="async"
-                    />
-                </picture>
-                <div class="profile-text">
-                    <p class="role">{{ section.extra.role }}</p>
-                    <h1>Christopher Pfister</h1>
-                    <p>
-                        Welcome to christopherpfister.de! This is the domain I use for personal
-                        projects, email, and a stack of self-hosted services running on my server
-                        at home, or sometimes in the Cloud.
-                    </p>
-                </div>
+                <p>This domain runs various self-hosted services like:</p>
+                <ul>
+                    {% for s in section.extra.services %}
+                    <li>{{ s }}</li>
+                    {% endfor %}
+                </ul>
             </div>
-
-            <h2>Self-hosting</h2>
-            <p>This domain runs various self-hosted services like:</p>
-            <ul class="service-list">
-                {% for s in section.extra.services %}
-                <li><a target="_blank" rel="noopener noreferrer" href="{{ s.url | escape }}">{{ s.label }}</a></li>
-                {% endfor %}
-            </ul>
         </main>
 
-        <footer>
-            <h2>Contact</h2>
-            <p class="links">
-                <a href="mailto:{{ section.extra.email }}">{{ section.extra.email }}</a>
-                <a target="_blank" rel="noopener noreferrer" href="https://keys.openpgp.org/vks/v1/by-fingerprint/5382648B20F8EB858760CC10D2BF22200AD878ED">PGP</a>
-                {% for p in section.extra.profiles %}
-                <a target="_blank" rel="me noopener noreferrer" href="{{ p.url | escape }}">{{ p.label }}</a>
-                {% endfor %}
-            </p>
+        <footer class="links">
+            <a href="mailto:{{ section.extra.email }}">Mail</a>
+            <a target="_blank" rel="pgpkey noopener noreferrer" href="https://keys.openpgp.org/vks/v1/by-fingerprint/5382648B20F8EB858760CC10D2BF22200AD878ED">PGP</a>
+            {% for p in section.extra.profiles %}
+            <a target="_blank" rel="me noopener noreferrer" href="{{ p.url | escape }}">{{ p.label }}</a>
+            {% endfor %}
         </footer>
     </body>
 </html>
