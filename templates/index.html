@@ -9,14 +9,14 @@
         <meta name="twitter:card" content="summary" />
 
         <link rel="canonical" href="{{ current_url }}" />
-        <link rel="icon" type="image/png" href="{{ get_url(path='favicon.png') }}" />
+        <link rel="icon" type="image/png" href="{{ get_url(path='favicon.png', cachebust=true) }}" />
         <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}" />
 
         <meta property="og:type" content="profile" />
         <meta property="og:title" content="{{ section.title }}" />
         <meta property="og:description" content="{{ section.description }}" />
         <meta property="og:url" content="{{ current_url }}" />
-        <meta property="og:image" content="{{ get_url(path='me.jpg') }}" />
+        <meta property="og:image" content="{{ get_url(path='me.jpg', cachebust=true) }}" />
 
         <script type="application/ld+json">
         {
@@ -34,8 +34,8 @@
                 "description": "{{ section.description | safe }}",
                 "url": "{{ current_url | safe }}",
                 "image": [
-                    "{{ get_url(path='me.jpg') | safe }}",
-                    "{{ get_url(path='me.webp') | safe }}"
+                    "{{ get_url(path='me.jpg', cachebust=true) | safe }}",
+                    "{{ get_url(path='me.webp', cachebust=true) | safe }}"
                 ],
                 "jobTitle": "Software Engineer",
                 "worksFor": {
@@ -58,9 +58,9 @@
     <body>
         <main class="profile">
             <picture class="portrait">
-                <source srcset="{{ get_url(path='me.webp') }}" type="image/webp" />
+                <source srcset="{{ get_url(path='me.webp', cachebust=true) }}" type="image/webp" />
                 <img
-                    src="{{ get_url(path='me.jpg') }}" width="500" height="625"
+                    src="{{ get_url(path='me.jpg', cachebust=true) }}" width="500" height="625"
                     alt="Christopher Pfister" fetchpriority="high" decoding="async"
                 />
             </picture>
