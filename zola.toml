@@ -1,0 +1,4 @@
+base_url = "https://christopherpfister.de"
+generate_sitemap = true
+compile_sass = false
+build_search_index = false
