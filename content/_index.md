@@ -3,7 +3,7 @@ title = "Christopher Pfister"
 description = "Software Engineer from Düsseldorf. Interested in software, data engineering, cloud engineering, self-hosting, privacy."
 
 [extra]
-updated  = "2026-12-26T00:01:45+01:00"
+updated  = "2026-12-26T00:14:52+01:00"
 email    = "mail@christopherpfister.de"
 role     = "Software Engineer"
 employer = "Handelsblatt Media Group"
