@@ -83,7 +83,7 @@
 
         <footer class="links">
             <a href="mailto:{{ section.extra.email }}">Mail</a>
-            <a target="_blank" rel="pgpkey noopener noreferrer" href="https://keys.openpgp.org/vks/v1/by-fingerprint/5382648B20F8EB858760CC10D2BF22200AD878ED">PGP</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://keys.openpgp.org/vks/v1/by-fingerprint/5382648B20F8EB858760CC10D2BF22200AD878ED">PGP</a>
             {% for p in section.extra.profiles %}
             <a target="_blank" rel="me noopener noreferrer" href="{{ p.url | escape }}">{{ p.label }}</a>
             {% endfor %}
