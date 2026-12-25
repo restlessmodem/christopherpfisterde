@@ -1,0 +1,6 @@
+Contact: mailto:mail@christopherpfister.de
+Expires: 2027-05-05T23:59:59Z
+Encryption: https://christopherpfister.de/.well-known/openpgpkey/christopherpfister.de/hu/dizb37aqa5h4skgu7jf1xjr4q71w4paq
+Encryption: openpgp4fpr:5382648B20F8EB858760CC10D2BF22200AD878ED
+Preferred-Languages: en, de
+Canonical: https://christopherpfister.de/.well-known/security.txt

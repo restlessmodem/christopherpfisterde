@@ -17,14 +17,22 @@ body {
     color: #d4d4d4;
 }
 a {
-    color: #f97316;
+    color: inherit;
     text-decoration: underline;
+    text-decoration-color: rgb(249 115 22 / 0.75);
+    text-decoration-thickness: 1px;
     text-underline-offset: 2px;
 }
+
 a:hover {
     background: #f97316;
     color: #0a0a0a;
     text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 3px;
 }
 h1 {
     font-size: 1.75rem;
@@ -117,8 +125,7 @@ li {
     color: #f97316;
 }
 
-/* stub.html */
-.stub-page {
+.error-page {
     max-width: 70ch;
     text-align: center;
 }
