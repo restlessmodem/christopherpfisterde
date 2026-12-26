@@ -10,6 +10,7 @@
 
         <link rel="canonical" href="{{ current_url }}" />
         <link rel="icon" type="image/png" href="{{ get_url(path='favicon.png', cachebust=true) }}" />
+        <link rel="preload" as="style" href="{{ get_url(path='style.css', cachebust=true) }}" />
         <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}" />
 
         <meta property="og:type" content="profile" />
@@ -31,6 +32,7 @@
                 "@type": "Person",
                 "@id": "{{ current_url | safe }}#person",
                 "name": "Christopher Pfister",
+                "alternateName": "restlessmodem",
                 "description": "{{ section.description | safe }}",
                 "url": "{{ current_url | safe }}",
                 "image": [
