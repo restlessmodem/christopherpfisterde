@@ -1,17 +1,12 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <title>{{ section.title }}</title>
-        <meta name="description" content="{{ section.description }}" />
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }}{% endblock %}
+
+{% block head %}<meta name="description" content="{{ section.description }}" />
         <meta name="theme-color" content="#0a0a0a" />
         <meta name="twitter:card" content="summary" />
 
         <link rel="canonical" href="{{ current_url }}" />
-        <link rel="icon" type="image/png" href="{{ get_url(path='favicon.png', cachebust=true) }}" />
-        <link rel="preload" as="style" href="{{ get_url(path='style.css', cachebust=true) }}" />
-        <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}" />
 
         <meta property="og:type" content="profile" />
         <meta property="og:title" content="{{ section.title }}" />
@@ -25,13 +20,13 @@
             "@type": "ProfilePage",
             "@id": "{{ current_url | safe }}#page",
             "url": "{{ current_url | safe }}",
-            "name": "Christopher Pfister",
+            "name": "{{ section.title }}",
             "inLanguage": "en",
-            "dateModified": "{{ section.extra.updated | safe }}",
+            "dateModified": "{{ now() | date(format="%Y-%m-%dT%H:%M:%S%:z") }}",
             "mainEntity": {
                 "@type": "Person",
                 "@id": "{{ current_url | safe }}#person",
-                "name": "Christopher Pfister",
+                "name": "{{ section.title }}",
                 "alternateName": "restlessmodem",
                 "description": "{{ section.description | safe }}",
                 "url": "{{ current_url | safe }}",
@@ -39,10 +34,10 @@
                     "{{ get_url(path='me.jpg', cachebust=true) | safe }}",
                     "{{ get_url(path='me.webp', cachebust=true) | safe }}"
                 ],
-                "jobTitle": "Software Engineer",
+                "jobTitle": "{{ section.extra.role }}",
                 "worksFor": {
                     "@type": "Organization",
-                    "name": "Handelsblatt Media Group",
+                    "name": "{{ section.extra.employer }}",
                     "url": "https://handelsblattgroup.com"
                 },
                 "address": {
@@ -56,18 +51,19 @@
             }
         }
         </script>
-    </head>
-    <body>
+{% endblock %}
+
+{% block body %}<body>
         <main class="profile">
             <picture class="portrait">
                 <source srcset="{{ get_url(path='me.webp', cachebust=true) }}" type="image/webp" />
                 <img
                     src="{{ get_url(path='me.jpg', cachebust=true) }}" width="500" height="625"
-                    alt="Christopher Pfister" fetchpriority="high" decoding="async"
+                    alt="{{ section.title }}" fetchpriority="high" decoding="async"
                 />
             </picture>
             <div class="profile-text">
-                <h1>Christopher Pfister</h1>
+                <h1>{{ section.title }}</h1>
                 <p>
                     Welcome to christopherpfister.de! This is the domain I use for personal
                     projects, email, and a stack of self-hosted services running on my server
@@ -87,8 +83,7 @@
             <a href="mailto:{{ section.extra.email }}">Mail</a>
             <a target="_blank" rel="noopener noreferrer" href="https://keys.openpgp.org/vks/v1/by-fingerprint/5382648B20F8EB858760CC10D2BF22200AD878ED">PGP</a>
             {% for p in section.extra.profiles %}
-            <a target="_blank" rel="me noopener noreferrer" href="{{ p.url | escape }}">{{ p.label }}</a>
+            <a target="_blank" rel="me noopener noreferrer" href="{{ p.url }}">{{ p.label }}</a>
             {% endfor %}
         </footer>
-    </body>
-</html>
+    </body>{% endblock %}

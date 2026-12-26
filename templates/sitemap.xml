@@ -3,7 +3,7 @@
     {%- for sitemap_entry in entries %}
     <url>
         <loc>{{ sitemap_entry.permalink | escape_xml | safe }}</loc>
-        <lastmod>{{ sitemap_entry.extra.updated }}</lastmod>
+        <lastmod>{{ now() | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</lastmod>
     </url>
     {%- endfor %}
 </urlset>

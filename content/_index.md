@@ -3,7 +3,6 @@ title = "Christopher Pfister"
 description = "Software Engineer from Düsseldorf. Interested in software, data engineering, cloud engineering, self-hosting, privacy."
 
 [extra]
-updated  = "2026-12-26T01:00:41+01:00"
 email    = "mail@christopherpfister.de"
 role     = "Software Engineer"
 employer = "Handelsblatt Media Group"
@@ -20,9 +19,9 @@ services = [
   "Firefox Sync Server"
 ]
 profiles = [
-  { id = "github",   label = "GitHub",   url = "https://github.com/restlessmodem" },
-  { id = "linkedin", label = "LinkedIn", url = "https://linkedin.com/in/restlessmodem" },
-  { id = "xing",     label = "Xing",     url = "https://xing.com/profile/Christopher_Pfister2" },
-  { id = "strava",   label = "Strava",   url = "https://strava.com/athletes/restlessmodem" },
+  { label = "GitHub",   url = "https://github.com/restlessmodem" },
+  { label = "LinkedIn", url = "https://linkedin.com/in/restlessmodem" },
+  { label = "Xing",     url = "https://xing.com/profile/Christopher_Pfister2" },
+  { label = "Strava",   url = "https://strava.com/athletes/restlessmodem" },
 ]
 +++
