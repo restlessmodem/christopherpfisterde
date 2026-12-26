@@ -1,8 +1,14 @@
 version: 1
 frontend:
   phases:
+    preBuild:
+      commands:
+        - curl -fsSL -o /tmp/zola.tar.gz https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-musl.tar.gz
+        - echo "7d77a4220a4f699cba2fc0e0c7859f780e887e269159ad4fab90e11ea16c906f  /tmp/zola.tar.gz" | sha256sum -c
+        - tar -xzf /tmp/zola.tar.gz -C /tmp zola
     build:
-      commands: []
+      commands:
+        - /tmp/zola build
   artifacts:
     baseDirectory: public
     files:
